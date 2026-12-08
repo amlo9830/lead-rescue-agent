@@ -1,0 +1,80 @@
+{
+  "vertical": "daycare",
+  "agent_name": "NAME-TBD",
+  "shop_slug": "center-slug",
+  "shop_name": "Center Name",
+  "region": "Washington, DC",
+  "webhook_secret": "",
+  "dashboard_password": "SET-UNIQUE-PER-CLIENT",
+  "owner_name": "Director Name",
+  "owner_email": "director@center.com",
+  "owner_phone": "+12025550100",
+  "dispatcher_email": "director@center.com",
+  "dispatcher_phone": "+12025550100",
+  "business_phone": "+12025550100",
+  "sms": {
+    "provider": "TBD",
+    "number": "",
+    "text_enabled_main_line": false,
+    "registration_status": "not-submitted",
+    "registration_submitted": "",
+    "legal_name": "",
+    "ein": ""
+  },
+  "calendar": {
+    "provider": "google",
+    "calendar_id": "",
+    "timezone": "America/New_York",
+    "tour_length_minutes": 30,
+    "min_notice_hours": 18,
+    "days_ahead": 14,
+    "tour_slots": [
+      {
+        "day": "Tue",
+        "start": "09:30",
+        "end": "11:00"
+      },
+      {
+        "day": "Thu",
+        "start": "09:30",
+        "end": "11:00"
+      },
+      {
+        "day": "Fri",
+        "start": "14:00",
+        "end": "15:30"
+      }
+    ]
+  },
+  "automations": {
+    "tour_reminder_hours_before": 24,
+    "followup_days_after_tour": [
+      2,
+      7
+    ],
+    "review_request_days_after_enroll": 21,
+    "google_review_link": ""
+  },
+  "hours": "Mon-Fri 7:00am-6:30pm",
+  "pilot": {
+    "plan": "founding-pilot",
+    "start": "YYYY-MM-DD",
+    "end": "YYYY-MM-DD",
+    "signed_agreement": false
+  },
+  "center": {
+    "address": "123 Example St NW, Washington, DC 20001",
+    "ages": "6 weeks to 5 years",
+    "openings": "Infant: waitlist; Toddler: 1 spot; Preschool: 2 spots",
+    "openings_updated": "YYYY-MM-DD",
+    "tuition": "Infant $X-$Y/mo; Toddler $X-$Y/mo; Preschool $X-$Y/mo",
+    "subsidy": "DC Child Care Subsidy accepted (confirm with director)",
+    "meals": "Breakfast, lunch and afternoon snack provided",
+    "curriculum": "Play-based, Creative Curriculum",
+    "tour_windows": "Tue and Thu 9:30-11:00am, Fri 2:00-3:30pm",
+    "enroll_steps": "Tour, then application and deposit; director confirms start date",
+    "director_name": "Ms. Director",
+    "extra_facts": "None"
+  },
+  "privacy_url": ""
+}

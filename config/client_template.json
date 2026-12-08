@@ -1,0 +1,79 @@
+{
+  "shop_slug": "acme-hvac",
+  "shop_name": "Acme HVAC",
+  "region": "the DC metro area",
+  "webhook_secret": "",
+  "dashboard_password": "SET-UNIQUE-PER-CLIENT",
+  "area_code": "202",
+  "owner_name": "Mike Johnson",
+  "owner_email": "mike@acmehvac.com",
+  "owner_phone": "+12025550100",
+  "dispatcher_email": "dispatch@acmehvac.com",
+  "dispatcher_phone": "+12025550101",
+  "business_phone": "+12025550100",
+  "voice": {
+    "provider": "vapi",
+    "assistant_id": "",
+    "phone_number": "+12025550199",
+    "phone_number_id": ""
+  },
+  "services": [
+    "AC repair",
+    "AC install",
+    "Furnace repair",
+    "Furnace install",
+    "Water heater service",
+    "Preventive maintenance"
+  ],
+  "service_area": [
+    "20001",
+    "20002",
+    "20003",
+    "20005",
+    "20006",
+    "20007",
+    "20008",
+    "20009",
+    "20010",
+    "20011",
+    "20012",
+    "20016",
+    "20017",
+    "20018",
+    "20019",
+    "20020",
+    "20024",
+    "20032",
+    "20036",
+    "20037"
+  ],
+  "hours": "Mon-Fri 7am-6pm, Sat 8am-2pm, Sun emergency only. 24/7 emergency line.",
+  "pricing": {
+    "diagnostic": "$X-$Y",
+    "emergency_surcharge": "$X",
+    "ac_tuneup": "$X",
+    "furnace_tuneup": "$X",
+    "new_ac_install_range": "$X-$Y"
+  },
+  "financing_available": true,
+  "financing_provider": "GoodLeap",
+  "brands_serviced": [
+    "Carrier",
+    "Trane",
+    "Lennox",
+    "Rheem",
+    "Goodman",
+    "Bryant",
+    "York",
+    "American Standard"
+  ],
+  "booking": {
+    "cal_event_type_id": 12345,
+    "cal_link": "https://cal.com/acme-hvac/visit"
+  },
+  "notifications": {
+    "emergency_sms": true,
+    "emergency_email": true,
+    "non_emergency_email_only": true
+  }
+}

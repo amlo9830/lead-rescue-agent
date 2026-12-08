@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALO Reviews Widget — Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:'Inter',system-ui,sans-serif;max-width:1100px;margin:0 auto;padding:48px 24px;color:#0a0a0a}
+    h1{letter-spacing:-.03em}
+    h2{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#737373;font-family:'JetBrains Mono',monospace;margin:48px 0 18px}
+    .dark{background:#000;padding:32px;border-radius:20px}
+    code{background:#f4f4f4;padding:2px 6px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:.85em}
+  </style>
+  <!-- Mock the proxy so we can preview styling with no key/deploy -->
+  <script>
+    const MOCK = {
+      name: "Fine Line Auto Body",
+      rating: 4.9, total: 87,
+      url: "https://www.google.com/maps",
+      reviews: [
+        { author:"Marcus T.", photo:"", rating:5, relative:"2 weeks ago",
+          text:"Brought my truck in after a fender bender. Quoted fair, done two days early, and you genuinely can't tell it was ever hit. These guys are the real deal." },
+        { author:"Priya K.", photo:"", rating:5, relative:"a month ago",
+          text:"Insurance was giving me the runaround and Fine Line handled the whole claim for me. Stress free. Paint match is perfect." },
+        { author:"Dave Restorations", photo:"", rating:5, relative:"a month ago",
+          text:"Best body shop in the area, hands down. Honest pricing and they actually pick up the phone." },
+        { author:"Lauren M.", photo:"", rating:4, relative:"2 months ago",
+          text:"Great work on my bumper. Took a day longer than estimated but they kept me updated the whole way and the result was clean." },
+        { author:"Sam O.", photo:"", rating:5, relative:"3 months ago",
+          text:"Came in for a scratch, left with the car looking showroom new. Will be back." }
+      ]
+    };
+    const _f = window.fetch;
+    window.fetch = (url, ...rest) =>
+      String(url).includes('/api/reviews')
+        ? Promise.resolve({ ok:true, json:()=>Promise.resolve(MOCK) })
+        : _f(url, ...rest);
+  </script>
+</head>
+<body>
+  <h1>ALO Reviews Widget</h1>
+  <p>Single script tag, style-isolated (Shadow DOM), reviews from ALO's cached proxy. Below = mock data preview.</p>
+
+  <h2>Light · carousel</h2>
+  <div id="r-light"></div>
+  <script src="./reviews.js" data-place-id="MOCK" data-target="#r-light" data-theme="light" data-layout="carousel" data-accent="#d92d20"></script>
+
+  <h2>Dark · carousel (Watergate brass)</h2>
+  <div class="dark"><div id="r-dark"></div></div>
+  <script src="./reviews.js" data-place-id="MOCK" data-target="#r-dark" data-theme="dark" data-layout="carousel" data-accent="#c9a25f"></script>
+
+  <h2>Light · grid</h2>
+  <div id="r-grid"></div>
+  <script src="./reviews.js" data-place-id="MOCK" data-target="#r-grid" data-theme="light" data-layout="grid" data-max="4"></script>
+
+  <h2>Client embed snippet</h2>
+  <p><code>&lt;div id="alo-reviews"&gt;&lt;/div&gt;&lt;script src="https://agent-47-chatbot.vercel.app/reviews.js" data-place-id="ChIJ..." data-theme="light"&gt;&lt;/script&gt;</code></p>
+</body>
+</html>

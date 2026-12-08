@@ -1,0 +1,74 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/embed.js",
+      "destination": "/public/embed.js"
+    },
+    {
+      "source": "/reviews.js",
+      "destination": "/public/reviews.js"
+    },
+    {
+      "source": "/demos/:slug",
+      "destination": "/demos/:slug.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/public/embed.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=600"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/public/reviews.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600, s-maxage=3600"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/chat/[slug].js": {
+      "maxDuration": 30
+    },
+    "api/webhook/vapi/[slug].js": {
+      "maxDuration": 30
+    },
+    "api/admin/[slug].js": {
+      "maxDuration": 10
+    },
+    "api/reviews.js": {
+      "maxDuration": 10
+    },
+    "api/sms/[slug].js": {
+      "maxDuration": 30
+    },
+    "api/cron/jobs.js": {
+      "maxDuration": 60
+    },
+    "api/bookings/[slug].js": {
+      "maxDuration": 10
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/jobs",
+      "schedule": "0 14 * * *"
+    }
+  ]
+}

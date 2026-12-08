@@ -1,0 +1,7 @@
+# Secrets live in Vercel project env vars, never in the upload.
+.env
+.env.*
+!.env.example
+# Local-only material. config/ and prompts/ are read at runtime and MUST ship.
+tests/
+README.md

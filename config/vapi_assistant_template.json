@@ -1,0 +1,97 @@
+{
+  "name": "{{SHOP_SLUG}}",
+  "firstMessage": "Hi, thanks for calling {{SHOP_NAME}} — what's going on today?",
+  "firstMessageMode": "assistant-speaks-first",
+  "voice": {
+    "provider": "11labs",
+    "voiceId": "sarah",
+    "stability": 0.55,
+    "similarityBoost": 0.75,
+    "useSpeakerBoost": true
+  },
+  "transcriber": {
+    "provider": "deepgram",
+    "model": "nova-3",
+    "language": "en",
+    "smartFormat": true,
+    "endpointing": 200
+  },
+  "model": {
+    "provider": "anthropic",
+    "model": "claude-haiku-4-5-20251001",
+    "temperature": 0.4,
+    "maxTokens": 512,
+    "messages": [
+      {
+        "role": "system",
+        "content": "{{SYSTEM_PROMPT}}"
+      }
+    ],
+    "tools": [
+      {
+        "type": "endCall",
+        "function": {
+          "name": "end_call",
+          "description": "End the call once the caller's issue has been captured or handed off."
+        }
+      },
+      {
+        "type": "transferCall",
+        "destinations": [
+          {
+            "type": "number",
+            "number": "{{DISPATCHER_PHONE}}",
+            "message": "Transferring you to our dispatcher now — they can help right away.",
+            "description": "Emergency escalation: no heat under 40F, flooding, gas smell, sparks, no power, burst pipe."
+          }
+        ]
+      }
+    ]
+  },
+  "server": {
+    "url": "{{SERVER_URL}}/api/webhook/vapi/{{SHOP_SLUG}}",
+    "secret": "{{VAPI_WEBHOOK_SECRET}}"
+  },
+  "endCallPhrases": ["that's all", "goodbye", "bye"],
+  "endCallMessage": "",
+  "silenceTimeoutSeconds": 20,
+  "maxDurationSeconds": 600,
+  "backgroundSound": "office",
+  "backchannelingEnabled": true,
+  "recordingEnabled": true,
+  "hipaaEnabled": false,
+  "analysisPlan": {
+    "summaryPrompt": "Summarize the call in 2 sentences focused on the caller's issue, urgency, and next step.",
+    "structuredDataPrompt": "Extract the following fields from the conversation. Use null for anything not explicitly stated.",
+    "structuredDataSchema": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "zip": { "type": "string" },
+        "service_type": {
+          "type": "string",
+          "enum": ["install", "repair", "maintenance", "quote", "other"]
+        },
+        "system_type": {
+          "type": "string",
+          "enum": ["ac", "heat", "heat_pump", "water_heater", "drain", "panel", "other"]
+        },
+        "residential_commercial": {
+          "type": "string",
+          "enum": ["residential", "commercial"]
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["emergency", "same_day", "this_week", "scheduled"]
+        },
+        "preferred_window": { "type": "string" },
+        "in_service_area": { "type": "boolean" }
+      },
+      "required": ["urgency"]
+    },
+    "successEvaluationPrompt": "Was a qualified lead captured? Qualified = name + phone + issue + urgency all present.",
+    "successEvaluationRubric": "PassFail"
+  }
+}
